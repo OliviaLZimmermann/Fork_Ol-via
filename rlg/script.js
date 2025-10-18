@@ -1,21 +1,34 @@
-const horas = document.getElementById('horas');
-const minutos = document.getElementById('minutos');
-const segundos = document.getElementById('segundos');
+// Seleciona elementos do DOM
+const horasElement = document.getElementById('horas');
+const minutosElement = document.getElementById('minutos');
+const segundosElement = document.getElementById('segundos');
 
-const relogio = setInterval(function time() {
-    let dateToday = new Date();
-    let hr = dateToday.getHours();
-    let min = dateToday.getMinutes();
-    let s = dateToday.getSeconds();
+// Valida elementos antes de iniciar o relógio
+if (!horasElement || !minutosElement || !segundosElement) {
+    console.error('Elementos do relógio não encontrados.');
+} else {
+    // Inicia o relógio apenas se todos os elementos existirem
+    const INTERVALO_ATUALIZACAO = 1000; // 1 segundo em milissegundos
+    
+    const relogio = setInterval(function atualizarRelogio() {
+        const agora = new Date();
+        let horas = agora.getHours();
+        let minutos = agora.getMinutes();
+        let segundos = agora.getSeconds();
 
-    if (hr < 10) hr = '0' + hr;
+        // Adiciona zero à esquerda para números menores que 10
+        horas = horas < 10 ? `0${horas}` : horas;
+        minutos = minutos < 10 ? `0${minutos}` : minutos;
+        segundos = segundos < 10 ? `0${segundos}` : segundos;
 
-    if (min < 10) min = '0' + min;
+        // Atualiza o DOM
+        horasElement.textContent = horas;
+        minutosElement.textContent = minutos;
+        segundosElement.textContent = segundos;
+    }, INTERVALO_ATUALIZACAO);
 
-    if (s < 10) s = '0' + s;
-
-    horas.textContent = hr;
-    minutos.textContent = min;
-    segundos.textContent = s;
-
-})
+    // Opcional: Expõe função para parar o relógio
+    window.pararRelogio = function() {
+        clearInterval(relogio);
+    };
+}
